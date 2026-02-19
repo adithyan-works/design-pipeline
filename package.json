@@ -1,0 +1,21 @@
+{
+  "name": "design-pipeline",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Hybrid image generation: code templates + AI illustrations + Sharp compositing",
+  "scripts": {
+    "test": "node tests/test.js"
+  },
+  "dependencies": {
+    "@fal-ai/client": "^1.9.1",
+    "@google/genai": "^1.41.0",
+    "@resvg/resvg-js": "^2.6.0",
+    "dotenv": "^17.2.4",
+    "openai": "^6.22.0",
+    "p-limit": "^7.3.0",
+    "playwright": "^1.58.2",
+    "satori": "^0.12.0",
+    "sharp": "^0.33.0",
+    "yaml": "^2.8.2"
+  }
+}

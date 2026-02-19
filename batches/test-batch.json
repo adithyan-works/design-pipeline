@@ -1,0 +1,43 @@
+{
+  "batchId": "test-2026-02-12",
+  "items": [
+    {
+      "id": "stat-scim",
+      "template": "stat-card",
+      "data": {
+        "stat": "552",
+        "headline": "apps analyzed",
+        "subtext": "Only 8 support SCIM natively"
+      },
+      "prompt": "flat editorial illustration with warm brown lines on beige background, a person standing at a large screen reviewing colorful app icons arranged in a grid, clean vector style, no text, no gradients",
+      "platforms": {
+        "linkedin_feed": { "width": 1200, "height": 627 }
+      }
+    },
+    {
+      "id": "quote-saas",
+      "template": "quote-card",
+      "data": {
+        "quote": "The average enterprise uses 371 SaaS apps, but IT only manages a fraction of them.",
+        "attribution": "Productiv, 2024"
+      },
+      "platforms": {
+        "linkedin_feed": { "width": 1200, "height": 627 },
+        "linkedin_square": { "width": 1080, "height": 1080 }
+      }
+    },
+    {
+      "id": "hero-scim",
+      "template": "hero",
+      "data": {
+        "title": "Why SCIM Alone Won't Fix Your SaaS Sprawl",
+        "subtitle": "A deep dive into the gaps between provisioning and reality.",
+        "tag": "Engineering"
+      },
+      "prompt": "flat editorial illustration with warm brown lines on beige background, tangled wires connecting multiple computer screens showing different app logos, clean vector style, no text, no gradients",
+      "platforms": {
+        "linkedin_feed": { "width": 1200, "height": 627 }
+      }
+    }
+  ]
+}

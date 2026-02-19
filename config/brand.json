@@ -1,0 +1,71 @@
+{
+  "name": "Stitchflow",
+  "colors": {
+    "background": "#f7f5f2",
+    "backgroundMedium": "#f0ebe4",
+    "backgroundDark": "#e0d5c8",
+    "border": "#ccbaa5",
+    "primary": "#2d201d",
+    "cta": "#a5315a",
+    "accent": "#618d57",
+    "muted": "#a89f9a",
+    "semantic": {
+      "success": "#618d57",
+      "error": "#eb6548",
+      "info": "#72a5cf",
+      "warning": "#d66b99",
+      "highlight": "#9d88cc",
+      "attention": "#f07e10"
+    }
+  },
+  "fonts": {
+    "primary": "Geist",
+    "files": {
+      "regular": "./fonts/Geist-Regular.otf",
+      "medium": "./fonts/Geist-Medium.otf",
+      "semibold": "./fonts/Geist-SemiBold.otf",
+      "bold": "./fonts/Geist-Bold.otf",
+      "mono": "./fonts/GeistMono-Regular.otf"
+    },
+    "weights": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    },
+    "sizes": {
+      "h1": 40,
+      "h2": 32,
+      "h3": 28,
+      "h4": 24,
+      "h5": 20,
+      "h6": 16,
+      "body": 14,
+      "caption": 12
+    }
+  },
+  "logo": {
+    "path": "./assets/logos/logo-stitchflow.png",
+    "position": "top-right",
+    "widthPercent": 12,
+    "padding": 24
+  },
+  "illustration": {
+    "lineColor": "#2d201d",
+    "neverUse": ["#000000"],
+    "characterClothing": {
+      "shirt": "#72a5cf",
+      "pants": "#7b7481"
+    }
+  },
+  "adjectives": [
+    "warm",
+    "clean",
+    "confident",
+    "practical",
+    "modern",
+    "trustworthy",
+    "efficient",
+    "grounded"
+  ]
+}

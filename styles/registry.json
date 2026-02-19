@@ -1,0 +1,56 @@
+{
+  "stitchflow-editorial": {
+    "name": "Stitchflow Editorial",
+    "model": "gemini",
+    "promptFormat": "text",
+    "promptTemplate": "A modern Google-style editorial illustration of {subject}.\n\n{scene}\n\nStyle: The image uses clean vector lines in warm brown (#2d201d), never pure black. Colors are flat fills inside shapes and characters - no gradients, no textures. The palette uses warm beige background (#f7f5f2) with limited accent colors from the brand palette.\n\nComposition: {composition}\n\nCharacters: Simplified human figures with minimal facial features (small dots for eyes), flat-colored clothing in brand colors. {characterNotes}\n\nMood: Warm, clean, and {mood}.\n\nDo not include: pure black lines, drop shadows, gradients, textures, harsh contrast, overly playful or cartoonish styling, 3D effects.",
+    "defaults": {
+      "composition": "balanced layout with generous whitespace",
+      "characterNotes": "",
+      "mood": "professional"
+    },
+    "definitionFile": "./styles/stitchflow-editorial.md"
+  },
+  "colorful-smooth": {
+    "name": "Colorful Smooth",
+    "model": "gpt-image",
+    "promptFormat": "json",
+    "promptTemplate": {
+      "style": {
+        "medium": "2D flat vector illustration",
+        "reference_feel": "modern editorial / magazine illustration, Valeria Nauman style",
+        "linework": {
+          "presence": "minimal",
+          "weight": "thin",
+          "color": "slightly darker than local fill (not black)"
+        },
+        "shading": { "type": "none" },
+        "texture": "none",
+        "rendering": "crisp, clean vector edges, no noise"
+      },
+      "characters": {
+        "look": "friendly simplified people, rounded features, diverse appearances",
+        "wardrobe": "bright casual clothing with bold color blocks using Stitchflow brand colors",
+        "facial_detail": "simple, minimal features; no realism"
+      },
+      "color_palette": {
+        "mood": "warm, optimistic, Stitchflow brand",
+        "rules": [
+          "Use warm muted tones, not neon",
+          "Keep colors flat, no gradients",
+          "Maintain strong color separation between adjacent shapes",
+          "Never use pure black or pure white"
+        ]
+      },
+      "typography": { "include_text": false },
+      "negative_prompt": [
+        "photorealistic", "3D rendering", "heavy outlines", "black outlines everywhere",
+        "pure black (#000000) anywhere", "gradients", "drop shadows", "noise texture",
+        "hyper-detailed faces", "cinematic lighting", "blur", "watercolor wash",
+        "airbrushed shading", "sketchy linework", "chibi or baby proportions",
+        "bald characters", "pure white background", "cold blue or gray tones"
+      ]
+    },
+    "definitionFile": "./styles/colorful-smooth.md"
+  }
+}

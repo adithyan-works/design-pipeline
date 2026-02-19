@@ -1,0 +1,86 @@
+{
+  "blog-post": {
+    "description": "Blog article — hero image + OG card + social previews",
+    "templates": {
+      "hero": {
+        "template": "hero",
+        "platforms": {
+          "blog_hero": { "width": 1200, "height": 627 }
+        }
+      },
+      "og": {
+        "template": "og-card",
+        "platforms": {
+          "og_image": { "width": 1200, "height": 630 }
+        }
+      },
+      "social": {
+        "template": "stat-card",
+        "platforms": {
+          "linkedin_feed": { "width": 1200, "height": 627 },
+          "twitter": { "width": 1200, "height": 675 }
+        }
+      }
+    },
+    "defaultStyle": "stitchflow-editorial"
+  },
+  "social-post": {
+    "description": "Social media post — feed + square formats",
+    "templates": {
+      "feed": {
+        "template": "stat-card",
+        "platforms": {
+          "linkedin_feed": { "width": 1200, "height": 627 },
+          "twitter": { "width": 1200, "height": 675 }
+        }
+      },
+      "square": {
+        "template": "stat-card",
+        "platforms": {
+          "linkedin_square": { "width": 1080, "height": 1080 }
+        }
+      }
+    },
+    "defaultStyle": "stitchflow-editorial"
+  },
+  "quote": {
+    "description": "Quote/testimonial post",
+    "templates": {
+      "card": {
+        "template": "quote-card",
+        "platforms": {
+          "linkedin_feed": { "width": 1200, "height": 627 },
+          "linkedin_square": { "width": 1080, "height": 1080 },
+          "twitter": { "width": 1200, "height": 675 }
+        }
+      }
+    },
+    "defaultStyle": "stitchflow-editorial"
+  },
+  "product-screenshot": {
+    "description": "Product UI mockup in branded frame",
+    "templates": {
+      "mockup": {
+        "template": "ui-mockup",
+        "platforms": {
+          "linkedin_feed": { "width": 1200, "height": 627 },
+          "linkedin_square": { "width": 1080, "height": 1080 },
+          "twitter": { "width": 1200, "height": 675 }
+        }
+      }
+    },
+    "defaultStyle": null
+  },
+  "carousel": {
+    "description": "Multi-slide carousel (LinkedIn/Instagram)",
+    "templates": {
+      "slides": {
+        "template": "carousel-slide",
+        "platforms": {
+          "linkedin_carousel": { "width": 1080, "height": 1080 }
+        }
+      }
+    },
+    "defaultStyle": "stitchflow-editorial"
+  }
+}

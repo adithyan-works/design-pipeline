@@ -1,0 +1,9 @@
+node_modules/
+generated/
+.cache/
+.env*
+.DS_Store
+stitchflow-social/
+sessions/active_session.json
+prompts/*.md
+package-lock.json

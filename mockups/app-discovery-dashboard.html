@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #ffffff;
+      color: #2d201d;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: #f7f5f2;
+      border-right: 1px solid #e0d5c8;
+      padding: 20px 0;
+    }
+
+    .sidebar-logo {
+      padding: 0 20px 20px;
+      font-weight: 700;
+      font-size: 16px;
+      color: #2d201d;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      width: 24px;
+      height: 24px;
+      background: #618d57;
+      border-radius: 6px;
+    }
+
+    .nav-section {
+      padding: 8px 12px;
+    }
+
+    .nav-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #a89f9a;
+      padding: 0 8px;
+      margin-bottom: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 400;
+      color: #2d201d99;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      background: #618d5715;
+      color: #618d57;
+      font-weight: 500;
+    }
+
+    .nav-icon {
+      width: 16px;
+      height: 16px;
+      border-radius: 3px;
+      background: currentColor;
+      opacity: 0.3;
+    }
+
+    .nav-item.active .nav-icon {
+      opacity: 0.6;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      background: #eb6548;
+      color: white;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 10px;
+    }
+
+    /* Main content */
+    .main {
+      padding: 28px 32px;
+      background: #ffffff;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .page-subtitle {
+      font-size: 13px;
+      color: #a89f9a;
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid #e0d5c8;
+      background: white;
+      color: #2d201d;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #618d57;
+      color: white;
+      border-color: #618d57;
+    }
+
+    /* Stats row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      background: #f7f5f2;
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: #a89f9a;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      margin-top: 6px;
+      letter-spacing: -0.03em;
+    }
+
+    .stat-change {
+      font-size: 11px;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .stat-change.up { color: #618d57; }
+    .stat-change.down { color: #eb6548; }
+
+    /* App table */
+    .table-container {
+      background: white;
+      border: 1px solid #e0d5c8;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid #f0ebe4;
+    }
+
+    .table-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .search-box {
+      width: 200px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #e0d5c8;
+      background: #f7f5f2;
+      font-size: 12px;
+      color: #a89f9a;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 20px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #a89f9a;
+      border-bottom: 1px solid #f0ebe4;
+    }
+
+    td {
+      padding: 12px 20px;
+      font-size: 13px;
+      border-bottom: 1px solid #f7f5f2;
+    }
+
+    .app-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .app-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: white;
+    }
+
+    .app-name {
+      font-weight: 500;
+    }
+
+    .app-category {
+      font-size: 11px;
+      color: #a89f9a;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .status-managed { background: #618d5720; color: #618d57; }
+    .status-shadow { background: #eb654820; color: #eb6548; }
+    .status-review { background: #f07e1020; color: #f07e10; }
+
+    .user-count {
+      font-weight: 600;
+    }
+
+    .risk-bar {
+      width: 60px;
+      height: 6px;
+      background: #f0ebe4;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .risk-fill {
+      height: 100%;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon"></div>
+        Stitchflow
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">Overview</div>
+        <div class="nav-item active">
+          <div class="nav-icon"></div>
+          App Discovery
+          <span class="nav-badge">12</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"></div>
+          User Access
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"></div>
+          Compliance
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">Manage</div>
+        <div class="nav-item">
+          <div class="nav-icon"></div>
+          Integrations
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"></div>
+          Workflows
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"></div>
+          Reports
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">Settings</div>
+        <div class="nav-item">
+          <div class="nav-icon"></div>
+          Team
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"></div>
+          Billing
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">App Discovery</h1>
+          <p class="page-subtitle">552 apps detected across your organization</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn">Export CSV</button>
+          <button class="btn btn-primary">Run Scan</button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-label">Total Apps</div>
+          <div class="stat-value">552</div>
+          <div class="stat-change up">+23 this month</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Managed</div>
+          <div class="stat-value">341</div>
+          <div class="stat-change up">62% coverage</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Shadow IT</div>
+          <div class="stat-value" style="color: #eb6548;">187</div>
+          <div class="stat-change down">34% of total</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Under Review</div>
+          <div class="stat-value" style="color: #f07e10;">24</div>
+          <div class="stat-change">needs attention</div>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <div class="table-header">
+          <div class="table-title">Recently Discovered Apps</div>
+          <input class="search-box" value="Search apps..." readonly>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Application</th>
+              <th>Status</th>
+              <th>Users</th>
+              <th>Risk Level</th>
+              <th>Last Seen</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="app-cell">
+                  <div class="app-icon" style="background: #7b68ee;">N</div>
+                  <div>
+                    <div class="app-name">Notion</div>
+                    <div class="app-category">Productivity</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="status-badge status-shadow">Shadow IT</span></td>
+              <td class="user-count">147</td>
+              <td>
+                <div class="risk-bar">
+                  <div class="risk-fill" style="width: 75%; background: #eb6548;"></div>
+                </div>
+              </td>
+              <td style="color: #a89f9a;">2 hours ago</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="app-cell">
+                  <div class="app-icon" style="background: #00b4d8;">A</div>
+                  <div>
+                    <div class="app-name">Airtable</div>
+                    <div class="app-category">Database</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="status-badge status-review">Under Review</span></td>
+              <td class="user-count">89</td>
+              <td>
+                <div class="risk-bar">
+                  <div class="risk-fill" style="width: 45%; background: #f07e10;"></div>
+                </div>
+              </td>
+              <td style="color: #a89f9a;">5 hours ago</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="app-cell">
+                  <div class="app-icon" style="background: #618d57;">S</div>
+                  <div>
+                    <div class="app-name">Slack</div>
+                    <div class="app-category">Communication</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="status-badge status-managed">Managed</span></td>
+              <td class="user-count">423</td>
+              <td>
+                <div class="risk-bar">
+                  <div class="risk-fill" style="width: 15%; background: #618d57;"></div>
+                </div>
+              </td>
+              <td style="color: #a89f9a;">1 hour ago</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="app-cell">
+                  <div class="app-icon" style="background: #e44332;">C</div>
+                  <div>
+                    <div class="app-name">Canva</div>
+                    <div class="app-category">Design</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="status-badge status-shadow">Shadow IT</span></td>
+              <td class="user-count">56</td>
+              <td>
+                <div class="risk-bar">
+                  <div class="risk-fill" style="width: 60%; background: #eb6548;"></div>
+                </div>
+              </td>
+              <td style="color: #a89f9a;">1 day ago</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="app-cell">
+                  <div class="app-icon" style="background: #4285f4;">G</div>
+                  <div>
+                    <div class="app-name">Google Workspace</div>
+                    <div class="app-category">Productivity</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="status-badge status-managed">Managed</span></td>
+              <td class="user-count">512</td>
+              <td>
+                <div class="risk-bar">
+                  <div class="risk-fill" style="width: 10%; background: #618d57;"></div>
+                </div>
+              </td>
+              <td style="color: #a89f9a;">30 min ago</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
