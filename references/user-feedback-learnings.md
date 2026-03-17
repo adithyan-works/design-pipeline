@@ -1,6 +1,16 @@
 # User Feedback & Learnings Reference
 
-Read this file BEFORE generating any image options or prompts.
+**NOTE:** This file is human reference only. The PromptEngine reads `rules-distilled.md` instead.
+
+---
+
+## TEXT BUDGET (enforce in every prompt)
+
+- Headline: 1-2 lines max (~10-15% of canvas height)
+- Subtext: 1 line max (~5% of canvas height)
+- Labels: 1-2 words per element, placed directly on/beside element
+- Total text: never >25% of canvas
+- If you are specifying more than 3 text elements in a prompt → cut one
 
 ---
 
@@ -561,5 +571,298 @@ Images look like random one-off generations. No cohesive visual identity. Should
 
 ---
 
-*Last updated: February 19, 2026*
+## CRITICAL: Visual Execution Toolkit — Match Concept to Format (Feb 19, 2026)
+
+### The Evolution: v4 → v5 → v6
+
+| Version | What Worked | What Failed |
+|---------|-------------|-------------|
+| **v4** (Anthropic Editorial) | Product UI cards, clean floating cards, app mockups | Just text-in-cards, no storytelling |
+| **v5** (Storytelling + Editorial) | IT Role "Update Available" concept was clever | Too text-heavy, still info cards not visual stories |
+| **v6** (Visual Object Metaphors) | Binoculars, Swiss Army knife, scale arrows — OBJECTS tell stories | Typography not legible, details inside binoculars not visible, execution needs polish |
+
+### The Strategic Insight: Different Concepts Need Different Formats
+
+**NOT every post should use the same visual approach.** Match the concept to the best execution format:
+
+| Format | When to Use | Example |
+|--------|-------------|---------|
+| **Product UI mockups** | Showing real tools, integrations, app interfaces | Slack/Jira/Figma-style UI floating on bg |
+| **Data visualization** | Numbers, comparisons, scale stories | Bar charts, arrow scales, multiplier graphics |
+| **Visual object metaphors** | Abstract concepts that need a physical anchor | Binoculars (clarity), Swiss Army knife (upgrade) |
+| **Software UI metaphors** | Tech audience, recognizable patterns | "Update available" dialog, terminal, dashboard |
+| **Flow/process diagrams** | Showing connections, workflows, transformations | Node flows, pipeline graphics |
+
+### Execution Quality Checklist
+
+- [ ] **Typography legible at thumbnail?** Large, bold, high contrast
+- [ ] **Visual details visible?** If there's detail inside an object, make it large enough to see
+- [ ] **Not just a text card?** Must have visual OBJECTS, not organized paragraphs
+- [ ] **Unique creative concept?** Not first-instinct metaphor
+- [ ] **Right format for this content?** Match concept to visual execution type
+
+### Key Rule: Be Context-Aware Across Rounds
+
+Don't start from scratch each round. Reference previous outputs:
+- **v4 folder** = product UI, floating cards, app mockups
+- **v5 folder** = concept quality reference (storytelling), execution warning (text-heavy)
+- **v6 folder** = visual metaphor direction (best so far), execution needs improvement
+
+---
+
+## CRITICAL: Company Test Failures & Hybrid Pipeline Disaster (Feb 20, 2026)
+
+### What Failed
+
+**company-test batch (3 posts, pure AI):**
+1. **Post 1 (browser tabs)** — "Ugly and bad. Absurd."
+   - Cheap clipart execution, not premium flat illustration
+   - Described "browser-tab-shaped rectangles" → got cheap stock illustration quality
+   - Should have referenced v6 Swiss Army knife quality explicitly
+
+2. **Post 10 (flow diagram)** — Poor color contrast
+   - Brown text (#2d201d) on sage green (#d4ddd4) = WCAG failure
+   - Rudimentary design error
+   - Beige worked because cream + brown = high contrast
+
+3. **Post 45 (Slack UI)** — ✅ WORKED, but copy unclear
+   - "Filled out a form" → should be "HR filled out the offboarding form"
+   - UI execution was good, context was vague
+
+### The Hybrid Pipeline Disaster
+
+**Attempted:** Satori (text) + Gemini (visual) + Sharp (composite)
+
+**User verdict:** "Ghastly! Absurdly bad! Never use hybrid pipeline for generating images."
+
+**Why it failed:**
+- Looked disjointed and composited, not cohesive
+- Visible separation between layers
+- "Cheap Photoshop job" aesthetic
+- Even if individual layers were good, composition was bad
+
+**Root cause:** Used template tools for creative work.
+
+### The Architecture Decision
+
+**Satori + Sharp are NOT for creative visual storytelling.**
+
+| Use Case | Right Tool |
+|----------|------------|
+| Creative marketing images | Pure AI generation ✅ |
+| Visual storytelling | Pure AI generation ✅ |
+| Product UI mockups | Pure AI generation ✅ |
+| Object metaphors | Pure AI generation ✅ |
+| Bulk data infographics (future) | Maybe Satori + Sharp ⏸️ |
+| Template-based repetitive designs | Maybe Satori + Sharp ⏸️ |
+
+**Evidence pure AI works:**
+- jay-v6 Swiss Army knife — cohesive, premium
+- jay-v6 binoculars — cohesive (details needed bigger)
+- company-test post45 — cohesive, worked great
+- post10 flow diagram — concept/composition worked, just color contrast issue
+
+### Updated Execution Rules
+
+**Before every generation:**
+
+1. **Reference successful executions:**
+   - "Premium flat illustration matching v6 Swiss Army knife quality"
+   - "Product-photography-grade rendering, NOT clipart or stock illustration"
+
+2. **Check color contrast:**
+   - Light bg (cream/beige) → brown text
+   - Dark bg (#1e1614) → cream text
+   - Colored bg (sage/lavender/clay) → white or very dark text
+   - Verify WCAG AA compliance
+
+3. **Write explicit contextual copy:**
+   - Not: "after someone filled out a form"
+   - Yes: "after HR filled out the offboarding form"
+   - Connect outcome to specific pain point
+
+4. **Match concept to visual format:**
+   - Don't force every post into the same format
+   - Browser tabs worked better as realistic tabs, not metaphorical shapes
+   - Some concepts need product UI, some need objects, some need data viz
+
+### Key Insight
+
+**The problem isn't AI limitations. It's prompt quality.**
+
+Bad prompt + pure AI = cheap clipart
+Good prompt + pure AI = v6 Swiss Army knife
+
+Hybrid pipeline doesn't fix bad prompting. It just adds complexity and creates disjointed compositions.
+
+---
+
+---
+
+## CRITICAL: CEO Jay Feedback — Cofounders & Sales Posts (Feb 23, 2026)
+
+### Summary of Feedback
+
+| Post | Verdict | Issue |
+|------|---------|-------|
+| Post 1 (beige chat bubbles) | Best but text heavy | Too much text in composition |
+| Post 2 | Fine | — |
+| Post 3 (2x-8x graph) | **Cannot use** | Data is fabricated — wrong |
+| Post 3 valli | Fine | — |
+| Post 11 valli | Confusing data viz | Color coding unclear |
+| Post 21 | Missing context | Image doesn't stand alone |
+| Post 3 company | Fine | — |
+| Post 7 | Fine but stale | Numbers already updated to 10x |
+
+---
+
+### CRITICAL: Never Fabricate Data (Post 3 — 2x-8x Graph)
+
+**What happened:** I generated a bar chart with specific heights/progressions for the 2x-8x range as if each bar represented different individuals at different jobs.
+
+**What Jay actually meant:** "2x-10x" is an informal RANGE, not a dataset. It means individuals vary based on different jobs, different capabilities. There are no specific data points — it's a conceptual range.
+
+**The rule: NEVER invent specific data points in a visualization.**
+
+- If content says "2x-8x range" → show a RANGE concept (a span, a spectrum), not a bar chart with invented values
+- If content gives specific numbers (e.g., "44 green, 3 yellow, 47 total") → use exactly those numbers
+- If no specific data exists → don't visualize it as a precise chart. Find a different visual format.
+
+**Data fabrication = broken trust. Never guess what the numbers mean.**
+
+---
+
+### CRITICAL: Images Must Stand Alone (Post 21 — All Images)
+
+**Jay's exact words:** "feedback for this image but all images — the images need to stand alone — so what is this image explaining? e.g., when doing a user access review, seven steps became one. three hours became two minutes."
+
+**What this means:**
+- Someone who has NOT read the LinkedIn post should understand the image completely
+- The specific use case must be named: "User access review" — not just "access review" or abstract "before/after"
+- The specific numbers must appear: "7 steps → 1" and "3 hours → 2 minutes"
+- Image = self-contained story, not a teaser for the caption
+
+**Before every image ask:** "If I saw this image with NO caption, would I know exactly what it's explaining?"
+
+If the answer is no → the image is incomplete.
+
+**Checklist for standalone images:**
+- [ ] Use case explicitly named (e.g., "User access review", "Offboarding", "App audit")
+- [ ] Specific numbers visible (not generic "faster" — actual "3 hours → 2 minutes")
+- [ ] Context clear without reading post copy
+
+---
+
+### Text Heavy = Bad (Post 1)
+
+Post 1 was the best but still too text heavy. Reinforces the core rule:
+- Objects tell the story, not text
+- If a viewer needs to READ to understand, the visual has failed
+- Reduce text to: Headline + one line subtext. That's it.
+
+---
+
+### Data Can Go Stale (Post 7)
+
+Post 7 was "fine" but Jay noted: "we've updated the numbers already — I'm now saying 10x"
+
+**Rule:** Data-driven images use EXACT numbers from the CURRENT version of content.
+- Never assume. Pull the number from the actual post.
+- If generating from CSV/content file — use the exact figure written there.
+- "2x-8x" was in the original content. Jay now says 10x. Image is now stale.
+
+**Implication for bulk generation:** When content is updated, images with specific numbers need regeneration.
+
+---
+
+---
+
+## CRITICAL: Week1/Jay Generation Failures (Feb 25, 2026)
+
+### Post-46 (K-shape salary split) — Both variants failed
+
+**Problem:** AI added doors, clouds, and helpdesk icons instead of clean diverging lines. "A lot of elements to signify cloud and helpdesk but doesn't really convey."
+
+**Root cause:** Concept was underspecified. Gemini filled gaps with stereotyped IT imagery (doors, cloud icons, helpdesk icons) not in the prompt.
+
+**Rule:** Concept must enumerate EVERY element allowed. Anything not named will be fabricated. If bars are the visual, say "only these two bars, nothing else."
+
+---
+
+### Post-47 (95% stat) — Consistently fails
+
+**Pattern:** Every iteration of the stat hero format for this post has failed. User: "No idea why this specific post gets bad iterations always."
+
+**Why it fails:** Big number floating with surrounding text creates clutter. AI adds unrelated graphic elements that aren't relatable to the IT audience.
+
+**Rule:** Stat hero format (giant number + text) is unreliable for AI generation. Use a proportion visual instead (e.g., 95 gray dots + 5 orange dots in a 10×10 grid) — tangible and countable, not abstract.
+
+---
+
+### Post-48 (calendar metaphor) — Both variants had AI artifacts
+
+**Problem:** Calendar pages produce smudgy text leaks and rendering errors. User: "Month calendar got some leaks or smudgy AI errors." "Text leaks."
+
+**User suggestion:** "If it's not doable, better to keep UI skeletons like shimmer lines."
+
+**Rule: Never use calendar pages, paper pages, or textured document objects in AI generation.** These reliably produce artifact text leaks. Use abstract shape substitutes:
+- "Months" → long gray horizontal arrow or tall gray bar
+- "Days" → short orange arrow or small bar
+- Generic time → horizontal bars with size contrast
+
+---
+
+### Post-49 (three doors) — Perspective was bad
+
+**Post-49-a:** "The perspective of doors is so bad."
+**Post-49-b:** "Better." (This was closer to flat/front-facing)
+
+**Rule: Never describe objects with 3D perspective, depth, or angled views.** AI renders perspective inconsistently and badly. Use flat, front-facing objects only:
+- Doors → flat rectangular panels (no perspective, no depth)
+- Boxes/containers → flat rectangles
+- Shelves, crates, buildings → flat silhouettes
+
+---
+
+### Font Enforcement — Impossible in AI Generation
+
+**User observation:** "I'm definitely sure that the fonts used in the creatives are not Geist."
+
+**Root cause:** AI image generation cannot enforce a specific named font. "Geist only" in the style rules is aspirational, not enforceable. Gemini renders text in whatever geometric sans-serif it produces.
+
+**Rule:** Do not specify named fonts in prompts (Geist, Inter, etc.). Use descriptive characteristics instead: "clean geometric sans-serif, no serif, no decorative fonts." The style rules have been updated accordingly.
+
+---
+
+---
+
+## Company Week1 Generation Failures (Feb 25, 2026)
+
+**Context:** First round of company week1 posts (70–73) generated 8 images. All 8 failed with systemic issues.
+
+### Systemic Failures
+
+| Issue | Posts | Rule |
+|-------|-------|------|
+| Broken cables / tangled wires | post-70, post-71 | FORBIDDEN. Use flow arrows or comparison bars instead. |
+| H1 text repeated inside image | post-70, post-71, post-72, post-73 | FORBIDDEN. Headline lives in caption only. Image uses stat or supporting line as visual anchor. |
+| Loose elements not in spec (weighing scale, door, yellow arrows) | post-71, post-72 | FORBIDDEN section is mandatory per prompt. Enumerate every element NOT to include. |
+| Operator direction wrong | post-72 | ">" open mouth faces winner. MUST state explicitly in prompt: "open mouth faces RIGHT toward [winner]." Never leave direction ambiguous. |
+| "Build" = spanner/tools clichés | post-72 | FORBIDDEN: spanners, wrenches, gears, hard hats for "Build." Correct: dark rectangle (#1e1614) with two thin horizontal muted-gray lines = code terminal. |
+| Equation format too simple | post-73 | Three-card layout with real logos and specific missing APIs = much richer visual. |
+
+### Root Cause
+
+Prompts were 3-5 sentence prose with no FORBIDDEN section. AI fabricated unlisted elements (cables, scales, doors) and regenerated the headline as overlay text.
+
+### Fix Applied
+
+- Switched to section-header format (VISUAL CONCEPT:, ELEMENTS:, FORBIDDEN:, TEXT:)
+- FORBIDDEN section is now mandatory — must enumerate specific objects not to include
+- Real logos via `logos:` metadata + referenceImages passed to Gemini
+- Stitchflow logo composited onto every output (top-right, Sharp post-processing)
+
+---
+
+*Last updated: February 25, 2026*
 *Reference this file before every batch.*

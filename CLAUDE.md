@@ -68,15 +68,24 @@ Nothing lives only in conversation memory.
 
 ## Pre-Flight Checklist (Before Every Image)
 
-Read `references/user-feedback-learnings.md` first, then verify:
+**STEP 1: Hook Evaluation** (Read `references/hook-strategies.md`)
+- [ ] Hook mechanism identified? (contradiction, specificity, timeframe, POV, secret, anti-hook)
+- [ ] Unresolved tension present? Brain can't scroll past it?
+- [ ] Hyper-specific details? Viewer thinks "how did they know?"
+- [ ] Scenario framing? Defenses down, not advice mode?
+- [ ] Would YOU stop scrolling at thumbnail size?
+- [ ] Could quote be misinterpreted out of context? (NSFW, innuendo, ambiguous phrasing)
+
+**STEP 2: Execution Quality** (Read `references/user-feedback-learnings.md`)
 - [ ] Context explicit? App names, numbers, labels visible
-- [ ] Hook value? Would YOU stop scrolling?
 - [ ] Simple enough? Understandable at a glance
 - [ ] Character needed? Skip for data viz, charts, infographics
 - [ ] Labels present? Every icon/element labeled
 - [ ] No clichés? Not first-instinct metaphor
 - [ ] No rounded corners? Content fills edge-to-edge
 - [ ] No pure black? Always warm brown #2d201d
+- [ ] Color contrast checked? WCAG AA compliance for text on backgrounds
+- [ ] Every text element justified? No redundant floating text, clear hierarchy only
 
 ## Prompt Rules
 
